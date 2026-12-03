@@ -104,8 +104,20 @@ dotnet run --project src/WebApi/WebApi.csproj
 La suite de integración inicia SQL Server 2022 mediante Testcontainers, ejecuta
 la migración y comprueba registro, duplicados, hash PBKDF2, login, JWT y `/me`.
 Requiere Docker activo. El endpoint de desarrollo HTTP es
-`http://localhost:5186`; también está disponible el perfil HTTPS definido en
-`src/WebApi/Properties/launchSettings.json`.
+`http://localhost:5186`. El perfil `http` escucha en `0.0.0.0:5186` para permitir
+pruebas desde un teléfono en la misma red local. En el cliente móvil configura
+`http://<IP-LAN-DE-LA-COMPUTADORA>:5186/api/`; sustituye el marcador por la IP real.
+El firewall debe permitir el puerto 5186 desde esa red. Postman en la computadora
+puede seguir usando localhost. Si la API ya estaba corriendo, reiníciala:
+
+```bash
+dotnet run --project src/WebApi/WebApi.csproj --launch-profile http
+```
+
+El perfil HTTPS permanece local y está definido en
+`src/WebApi/Properties/launchSettings.json`. El acceso HTTP por LAN es una
+configuración de desarrollo; no modifica autenticación, secretos ni despliegue
+productivo.
 
 ## Probar con Postman
 
